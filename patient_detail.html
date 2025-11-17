@@ -1,0 +1,113 @@
+{% extends "base.html" %} {% block title %}Patient #{{ patient.id }} - {{ patient.name }}{% endblock %} {% block content %}
+<div class="header-actions">
+    <h2><i class="fas fa-user-injured"></i> Patient Details</h2>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{{ url_for('view_patients') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+        <a href="{{ url_for('delete_patient', patient_id=patient.id) }}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete {{ patient.name }}? This action cannot be undone.')">
+            <i class="fas fa-trash"></i> Delete Patient
+        </a>
+    </div>
+</div>
+
+<div class="patient-detail">
+    <div class="detail-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #3498db;">
+        <div>
+            <h1 style="color: #2c3e50; margin: 0;">{{ patient.name }}</h1>
+            <p style="color: #7f8c8d; margin: 0.5rem 0 0 0;">Patient ID: #{{ patient.id }}</p>
+        </div>
+        <div style="text-align: right;">
+            <i class="fas fa-user-injured" style="font-size: 2rem; color: #667eea;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <!-- Personal Information -->
+    <div class="detail-section">
+        <h3><i class="fas fa-id-card"></i> Personal Information</h3>
+        <div class="detail-item">
+            <strong>Patient ID:</strong>
+            <span>#{{ patient.id }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Full Name:</strong>
+            <span>{{ patient.name }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Age:</strong>
+            <span>{{ patient.age }} years</span>
+        </div>
+        <div class="detail-item">
+            <strong>Gender:</strong>
+            <span>{{ patient.gender }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Blood Group:</strong>
+            <span>
+                    {% if patient.blood_group %}
+                        <span style="padding: 0.25rem 0.75rem; background: #e74c3c; color: white; border-radius: 10px; font-weight: bold;">
+                            {{ patient.blood_group }}
+                        </span> {% else %} Not specified {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="detail-section">
+        <h3><i class="fas fa-address-book"></i> Contact Information</h3>
+        <div class="detail-item">
+            <strong>Phone:</strong>
+            <span>{{ patient.phone }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Email:</strong>
+            <span>{{ patient.email or 'Not provided' }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Address:</strong>
+            <span>{{ patient.address or 'Not provided' }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Emergency Contact:</strong>
+            <span>{{ patient.emergency_contact or 'Not provided' }}</span>
+        </div>
+    </div>
+
+    <!-- Medical Information -->
+    <div class="detail-section">
+        <h3><i class="fas fa-file-medical"></i> Medical Information</h3>
+        <div class="detail-item">
+            <strong>Medical History:</strong>
+            <span>{{ patient.medical_history or 'No significant medical history' }}</span>
+        </div>
+    </div>
+
+    <!-- Registration Information -->
+    <div class="detail-section">
+        <h3><i class="fas fa-calendar-alt"></i> Registration Information</h3>
+        <div class="detail-item">
+            <strong>Registration Date:</strong>
+            <span>{{ patient.registration_date }}</span>
+        </div>
+        <div class="detail-item">
+            <strong>Next Appointment:</strong>
+            <span>
+                    {% if patient.next_appointment %}
+                        {{ patient.next_appointment }}
+                    {% else %}
+                        Not scheduled
+                    {% endif %}
+                </span>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e9ecef; text-align: center;">
+    <p style="color: #7f8c8d;">
+        <i class="fas fa-info-circle"></i> Patient registered on {{ patient.registration_date }}
+    </p>
+</div>
+</div>
+{% endblock %}

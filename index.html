@@ -1,0 +1,70 @@
+{% extends "base.html" %} {% block title %}Home - Hospital Management{% endblock %} {% block content %}
+<div class="hero-section">
+    <h1><i class="fas fa-hospital-alt"></i> Hospital Management System</h1>
+    <p>Efficient patient management and healthcare services</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <i class="fas fa-users"></i>
+        <h3>{{ stats.total_patients }}</h3>
+        <p>Total Patients</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-calendar-check"></i>
+        <h3>{{ stats.today_appointments }}</h3>
+        <p>Today's Appointments</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-user-md"></i>
+        <h3>12</h3>
+        <p>Active Doctors</p>
+    </div>
+    <div class="stat-card">
+        <i class="fas fa-procedures"></i>
+        <h3>28</h3>
+        <p>Available Beds</p>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-buttons">
+        <a href="{{ url_for('add_patient') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Add New Patient
+        </a>
+        <a href="{{ url_for('view_patients') }}" class="btn btn-info">
+            <i class="fas fa-users"></i> View All Patients
+        </a>
+        <a href="{{ url_for('search_patient') }}" class="btn btn-primary">
+            <i class="fas fa-search"></i> Search Patient
+        </a>
+    </div>
+</div>
+
+<div style="background: white; padding: 2rem; border-radius: 15px; margin-top: 2rem;">
+    <h3><i class="fas fa-info-circle"></i> System Features</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <i class="fas fa-user-injured" style="color: #3498db; font-size: 1.5rem;"></i>
+            <h4>Patient Registration</h4>
+            <p>Register new patients with complete medical details</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <i class="fas fa-search" style="color: #e74c3c; font-size: 1.5rem;"></i>
+            <h4>Quick Search</h4>
+            <p>Find patients by name, ID, or phone number</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <i class="fas fa-chart-bar" style="color: #2ecc71; font-size: 1.5rem;"></i>
+            <h4>Statistics</h4>
+            <p>Real-time statistics and reporting</p>
+        </div>
+        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+            <i class="fas fa-mobile-alt" style="color: #9b59b6; font-size: 1.5rem;"></i>
+            <h4>Responsive Design</h4>
+            <p>Works perfectly on all devices</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
